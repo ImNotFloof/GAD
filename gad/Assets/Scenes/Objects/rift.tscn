@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dunlsdqbbstkt"]
+
+[ext_resource type="Script" uid="uid://dvl15lx8ba5i8" path="res://Assets/Scripts/Objects/rift.gd" id="1_dpreb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+transparency = 1
+albedo_color = Color(0.39215687, 0, 1, 0.9882353)
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[node name="Rift" type="Node3D" unique_id=1212720983]
+script = ExtResource("1_dpreb")
+
+[node name="Pedestal" type="CSGBox3D" parent="." unique_id=472753090]
+transform = Transform3D(1.2545342, 0, 0, 0, 0.15990692, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Portal" type="CSGMesh3D" parent="." unique_id=110142951]
+transform = Transform3D(0.8448805, 0, 0, 0, 0.92087805, 0, 0, 0, 0.26062688, 0, 1.1126533, 0)
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=526641197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1253251, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2012017243]
+shape = SubResource("CapsuleShape3D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

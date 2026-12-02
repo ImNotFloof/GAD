@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bh14yrlqh3pwf"]
+
+[ext_resource type="PackedScene" uid="uid://3pnudko0vt62" path="res://Assets/Scenes/Player/player.tscn" id="1_rg6v8"]
+[ext_resource type="PackedScene" uid="uid://dunlsdqbbstkt" path="res://Assets/Scenes/Objects/rift.tscn" id="2_jyumr"]
+[ext_resource type="PackedScene" uid="uid://bpeibkv8f6fox" path="res://Assets/Scenes/Objects/button.tscn" id="3_jyumr"]
+[ext_resource type="PackedScene" uid="uid://be4dkm8h6yxrm" path="res://Assets/Scenes/Objects/gnome(porcelain_fake).tscn" id="4_7cqa5"]
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(0.70608723, 0.8847506, 1, 1)
+ssao_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_57qmd"]
+frequency = 0.0201
+fractal_type = 2
+fractal_octaves = 9
+fractal_lacunarity = 2.96
+fractal_gain = 1.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yf5fn"]
+noise = SubResource("FastNoiseLite_57qmd")
+normalize = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dedf"]
+albedo_color = Color(0.20596057, 0.44585615, 9.62615e-08, 1)
+metallic = 1.0
+metallic_texture = SubResource("NoiseTexture2D_yf5fn")
+
+[node name="Node3D" type="Node3D" unique_id=2094071268]
+
+[node name="player" parent="." unique_id=989657020 instance=ExtResource("1_rg6v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8502361, 4.50961)
+metadata/legacyMovement = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1095557091]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=367876769]
+transform = Transform3D(1, 0, 0, 0, 0.31540427, 0.9489574, 0, -0.9489574, 0.31540427, 0, 0, 0)
+shadow_enabled = true
+
+[node name="World Objects" type="Node3D" parent="." unique_id=341889667]
+
+[node name="Ground" type="CSGBox3D" parent="World Objects" unique_id=237500197]
+transform = Transform3D(2.3327787, 0, 0, 0, 1, 0, 0, 0, 1, -0.23794556, -0.97511506, 9.034912)
+use_collision = true
+size = Vector3(9.681213, 0.58984375, 31.481934)
+material = SubResource("StandardMaterial3D_3dedf")
+
+[node name="Rift" parent="." unique_id=1212720983 instance=ExtResource("2_jyumr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5790415, -0.711231, -0.14540994)
+
+[node name="Node3D" parent="." unique_id=165646675 node_paths=PackedStringArray("triggers") instance=ExtResource("3_jyumr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0150075, -0.81147754, -0.20833492)
+triggers = NodePath("../Rift")
+
+[node name="Gnome" parent="." unique_id=233006345 instance=ExtResource("4_7cqa5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0647492, -0.4529297, -0.19060564)

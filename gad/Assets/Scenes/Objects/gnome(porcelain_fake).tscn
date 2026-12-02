@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://be4dkm8h6yxrm"]
+
+[ext_resource type="ArrayMesh" uid="uid://l2ei6j3s6m5t" path="res://Assets/3Dmodels/WIP gnome.fbx" id="1_eqq2n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+height = 0.585
+radius = 0.175
+
+[node name="Gnome" type="Node3D" unique_id=233006345]
+metadata/liftable = true
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1607180514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+metadata/liftable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=2093295783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=1369738278]
+transform = Transform3D(10.005, 0, 0, 0, -4.3733243e-07, 15, 0, -10.005, -6.556708e-07, 0, -0.109999985, 0)
+mesh = ExtResource("1_eqq2n")

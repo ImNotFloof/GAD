@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bpeibkv8f6fox"]
+
+[ext_resource type="Script" uid="uid://dov6462wlgu0p" path="res://Assets/Scripts/Objects/weighted_button.gd" id="1_40443"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q16tr"]
+frequency = 0.0018
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yq2p3"]
+noise = SubResource("FastNoiseLite_q16tr")
+normalize = false
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hrjtm"]
+frequency = 0.0008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3l5s3"]
+noise = SubResource("FastNoiseLite_hrjtm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dedf"]
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eisab"]
+noise = SubResource("FastNoiseLite_3dedf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a13ok"]
+albedo_color = Color(0.47007585, 0.47007585, 0.47007585, 1)
+albedo_texture = SubResource("NoiseTexture2D_yq2p3")
+normal_texture = SubResource("NoiseTexture2D_eisab")
+bent_normal_texture = SubResource("NoiseTexture2D_3l5s3")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d0u6y"]
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40443"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fcnqv"]
+height = 0.2
+radius = 0.435
+
+[node name="Node3D" type="Node3D" unique_id=165646675]
+script = ExtResource("1_40443")
+
+[node name="Pedestal" type="CSGBox3D" parent="." unique_id=192943879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11391559, 0)
+use_collision = true
+size = Vector3(1.1, 0.212, 1.1)
+material = SubResource("StandardMaterial3D_a13ok")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Pedestal" unique_id=413815223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041519225, 0)
+operation = 2
+height = 0.2
+
+[node name="Button" type="RigidBody3D" parent="." unique_id=1147215166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Button" unique_id=1565938794]
+shape = SubResource("CylinderShape3D_d0u6y")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Button/CollisionShape3D" unique_id=153174665]
+height = 0.2
+material = SubResource("StandardMaterial3D_40443")
+
+[node name="ToPressButton" type="Area3D" parent="." unique_id=1546036294]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToPressButton" unique_id=695999226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2697571, 0)
+shape = SubResource("CylinderShape3D_fcnqv")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1805327930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[connection signal="body_entered" from="ToPressButton" to="." method="_on_to_press_button_body_entered"]
+[connection signal="body_exited" from="ToPressButton" to="." method="_on_to_press_button_body_exited"]

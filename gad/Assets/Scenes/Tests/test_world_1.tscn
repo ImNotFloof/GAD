@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dh2dinfdapu7t"]
+
+[ext_resource type="PackedScene" uid="uid://3pnudko0vt62" path="res://Assets/Scenes/Player/player.tscn" id="1_8nmwq"]
+[ext_resource type="PackedScene" uid="uid://dunlsdqbbstkt" path="res://Assets/Scenes/Objects/rift.tscn" id="2_k43hp"]
+[ext_resource type="PackedScene" uid="uid://bh14yrlqh3pwf" path="res://Assets/Scenes/Tests/test_world_2.tscn" id="3_k43hp"]
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(0.70608723, 0.8847506, 1, 1)
+ssao_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q16tr"]
+frequency = 0.0018
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yq2p3"]
+noise = SubResource("FastNoiseLite_q16tr")
+normalize = false
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hrjtm"]
+frequency = 0.0008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3l5s3"]
+noise = SubResource("FastNoiseLite_hrjtm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dedf"]
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eisab"]
+noise = SubResource("FastNoiseLite_3dedf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eisab"]
+albedo_color = Color(0.47007585, 0.47007585, 0.47007585, 1)
+albedo_texture = SubResource("NoiseTexture2D_yq2p3")
+normal_texture = SubResource("NoiseTexture2D_eisab")
+bent_normal_texture = SubResource("NoiseTexture2D_3l5s3")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_57qmd"]
+frequency = 0.0201
+fractal_type = 2
+fractal_octaves = 9
+fractal_lacunarity = 2.96
+fractal_gain = 1.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yf5fn"]
+noise = SubResource("FastNoiseLite_57qmd")
+normalize = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dedf"]
+albedo_color = Color(0.20596057, 0.44585615, 9.62615e-08, 1)
+metallic = 1.0
+metallic_texture = SubResource("NoiseTexture2D_yf5fn")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d0u6y"]
+fractal_type = 2
+fractal_lacunarity = 2.64
+fractal_gain = 0.955
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_57qmd"]
+noise = SubResource("FastNoiseLite_d0u6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(0.30840486, 0.1363225, 1.2032687e-07, 1)
+albedo_texture = SubResource("NoiseTexture2D_57qmd")
+
+[node name="Node3D" type="Node3D" unique_id=2094071268]
+
+[node name="player" parent="." unique_id=989657020 instance=ExtResource("1_8nmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8502361, 4.50961)
+metadata/legacyMovement = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1095557091]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=367876769]
+transform = Transform3D(1, 0, 0, 0, 0.31540427, 0.9489574, 0, -0.9489574, 0.31540427, 0, 0, 0)
+shadow_enabled = true
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=2000839840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20956981, 16.8954)
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 400.0
+metadata/pushable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1053723431]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RigidBody3D/CollisionShape3D" unique_id=2091895971]
+material = SubResource("StandardMaterial3D_eisab")
+
+[node name="World Objects" type="Node3D" parent="." unique_id=341889667]
+
+[node name="Ground" type="CSGBox3D" parent="World Objects" unique_id=237500197]
+transform = Transform3D(2.3327787, 0, 0, 0, 1, 0, 0, 0, 1, -0.23794556, -0.97511506, 9.034912)
+use_collision = true
+size = Vector3(9.681213, 0.58984375, 31.481934)
+material = SubResource("StandardMaterial3D_3dedf")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World Objects/Ground" unique_id=92901061]
+transform = Transform3D(6.300016, 0, 0, 0, 0.99992096, 0, 0, 0, 17.113276, 0, 0.6937759, 0)
+operation = 2
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World Objects" unique_id=733984796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0820313, 0.30375397, -1.5869362)
+use_collision = true
+size = Vector3(3.164, 2, 3.933)
+
+[node name="Rift" parent="." unique_id=1212720983 instance=ExtResource("2_k43hp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09371, 1.3060763, -2.8103905)
+next = ExtResource("3_k43hp")
+online = true

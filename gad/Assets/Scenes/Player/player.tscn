@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://3pnudko0vt62"]
+
+[ext_resource type="Script" uid="uid://drb7niqrrvg4x" path="res://Assets/Scripts/Player/character_body_3d.gd" id="1_pre2s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.925
+
+[node name="Player" type="Node3D" unique_id=1126613478]
+metadata/legacyMovement = false
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=989657020]
+script = ExtResource("1_pre2s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=842896096]
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="head" type="Node3D" parent="CharacterBody3D" unique_id=1145356407]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head" unique_id=398852103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/head/Camera3D" unique_id=680099462]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1)
+shape = SubResource("SphereShape3D_g4v7s")
+spring_length = 1.5
+
+[node name="Marker3D" type="Marker3D" parent="CharacterBody3D/head/Camera3D/SpringArm3D" unique_id=831497892]
+
+[node name="Interact" type="RayCast3D" parent="CharacterBody3D/head/Camera3D" unique_id=1196891830]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2.5)
